@@ -204,6 +204,9 @@ catalogs:
     oxlint-tsgolint:
       specifier: 7.1.2000
       version: 7.1.2000
+    smol-toml:
+      specifier: 1.9.1
+      version: 1.9.1
     typescript:
       specifier: 7.1.2
       version: 7.1.2
@@ -236,6 +239,9 @@ importers:
       oxlint-tsgolint:
         specifier: 'catalog:'
         version: 7.1.2000
+      smol-toml:
+        specifier: 'catalog:'
+        version: 1.9.1
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -927,6 +933,10 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
+    engines: {node: '>= 18'}
+
   string-width@7.2.0:
     resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
     engines: {node: '>=18'}
@@ -1477,6 +1487,8 @@ snapshots:
   resolve-from@5.0.0: {}
 
   semver@7.8.6: {}
+
+  smol-toml@1.9.1: {}
 
   string-width@7.2.0:
     dependencies:

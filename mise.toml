@@ -42,10 +42,11 @@ run = [
 ]
 
 [tasks."mise:check"]
-description = "Validate Mise lockfile and tasks"
+description = "Validate Mise policy, tasks, and lockfile"
 run = [
+  "node scripts/check-mise-policy.ts",
   "mise lock --check",
-  "mise tasks validate",
+  "node --test scripts/check-mise-policy.test.ts",
 ]
 
 [tasks."js:format:check"]
