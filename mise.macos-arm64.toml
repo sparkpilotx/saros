@@ -1,2 +1,0 @@
-# Shared Apple Silicon macOS [tasks] and [env] overrides. Declare all [tools] in mise.toml (with os = ["macos/arm64"]).
-# Keep task shells cross-platform (default sh or bash -c) so mise:check validates all overlays on any OS.
