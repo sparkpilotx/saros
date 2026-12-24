@@ -37,7 +37,7 @@ clang-format = "23.1"
 [tasks."toml:check"]
 description = "Lint and check formatting of TOML files"
 run = [
-  "tombi lint",
+  "tombi lint --error-on-warnings --verbose",
   "tombi format --check",
 ]
 

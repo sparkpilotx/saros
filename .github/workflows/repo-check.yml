@@ -1,0 +1,29 @@
+name: Repository Checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-check:
+    name: Repo Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5.0.0
+        with:
+          version: "2026.12.14"
+          install_args: --locked
+          cache: false
+      - name: Install workspace dependencies
+        run: mise exec -- pnpm install --frozen-lockfile
+      - name: Run repository checks
+        env:
+          TOMBI_NO_CACHE: "true"
+        run: mise run repo:check
