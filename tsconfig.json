@@ -1,0 +1,4 @@
+{
+  "extends": "@saros/tsconfig/node.json",
+  "include": ["scripts/**/*.ts"]
+}

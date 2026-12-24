@@ -19,5 +19,8 @@ jobs:
         with:
           install_args: --locked
 
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Run repository checks
         run: mise run repo:check

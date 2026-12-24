@@ -43,7 +43,7 @@ run = [
 
 [tasks."mise:check"]
 description = "Validate Mise configs, lockfile, and policy rules"
-run = "python3 scripts/check_mise.py"
+run = "node scripts/check-mise.ts"
 
 [tasks."repo:check"]
 description = "Run repository checks"
