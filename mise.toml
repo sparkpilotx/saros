@@ -20,7 +20,7 @@ shfmt = "3"
 # TOML
 tombi = "1"
 
-# JavaScript / TypeScript (pnpm version is sourced from package.json#packageManager)
+# JavaScript / TypeScript (Mise reads the pnpm version from package.json#packageManager)
 node = "26"
 
 # Python

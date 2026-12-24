@@ -61,12 +61,6 @@ build.ninja
 .ccache/
 *.dSYM/
 
-# Swift / SwiftPM
-.build/
-.swiftpm/
-*.xcodeproj/
-*.xcworkspace/
-
 # OS and editor artifacts
 .DS_Store
 ._*

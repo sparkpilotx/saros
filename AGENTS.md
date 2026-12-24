@@ -137,7 +137,7 @@ ggml_tensor * inp_pos = build_inp_pos();
 // - Write the result to out_code_cache[g+1].
 
 
-// BAD (comment is long and is forced to fit into a fixed column size, it is very annoying to read as a reviewer)
+// BAD (comment is long and hard-wrapped to a fixed column width)
 
 // one autoregressive decode step of the 5-layer code_predictor. See the
 // comment in models.h for the cache/tensor conventions this relies on.
