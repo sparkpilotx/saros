@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+exec mise exec -- node scripts/commit-lint.ts --edit "$1"

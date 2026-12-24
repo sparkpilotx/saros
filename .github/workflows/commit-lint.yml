@@ -1,0 +1,89 @@
+name: Commit Lint
+
+on:
+  pull_request:
+    branches: [main]
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate commit history
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5.0.0
+        with:
+          version: "2026.12.14"
+          install_args: --locked
+          cache: false
+      - name: Install workspace dependencies
+        run: mise exec -- pnpm install --frozen-lockfile
+      - name: Read PR commits without checking them out
+        if: github.event_name == 'pull_request_target'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$PR_HEAD"
+      - name: Validate pull request commit messages with the base policy
+        if: github.event_name == 'pull_request_target'
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          command_marker=$(uuidgen)
+          printf '::stop-commands::%s\n' "$command_marker"
+          trap 'printf "::%s::\n" "$command_marker"' EXIT
+          mise run commit:lint -- --head "$PR_HEAD"
+      - name: Validate checked-out commit messages
+        if: github.event_name != 'pull_request_target'
+        run: mise run commit:lint
+      - name: Test commit lint enforcement
+        run: mise run commit:lint:test
+
+  publish:
+    name: Publish trusted commit status
+    if: ${{ always() && github.event_name != 'pull_request' }}
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    environment: commit-lint
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app-token
+        with:
+          client-id: ${{ vars.COMMIT_LINT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.COMMIT_LINT_APP_PRIVATE_KEY }}
+          permission-statuses: write
+      - name: Report Commit Lint
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          CHECKED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          VALIDATION_RESULT: ${{ needs.validate.result }}
+        run: |
+          if [ "$VALIDATION_RESULT" = success ]; then
+            state=success
+            description="Commit messages and regression tests passed"
+          else
+            state=failure
+            description="Commit validation did not complete successfully"
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$CHECKED_SHA" \
+            -f context='Commit Lint' \
+            -f state="$state" \
+            -f description="$description" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --silent

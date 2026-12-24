@@ -45,3 +45,21 @@ Mise manages all repository runtimes and CLI tools defined in [mise.toml](mise.t
    ```
 
    This runs the repository validation checks (formatting, linting, typechecking, and Mise config/lockfile checks). Run `mise tasks` to list all available tasks.
+
+## Commit messages
+
+Use Conventional Commits and run `mise run commit:lint` to check the current history. This task requires a full clone. Run `mise run commit:lint:test` to test enforcement.
+
+To get feedback when committing, check the current hook path first:
+
+```sh
+git config --show-origin --get core.hooksPath
+```
+
+If you use custom hooks, integrate `.githooks/commit-msg` with them. If you have no custom hooks, enable the repository hooks after bootstrap:
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+See [ADR 0003](docs/adr/0003-enforce-conventional-commits.md) for the checks required before merging.
