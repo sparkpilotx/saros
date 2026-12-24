@@ -17,6 +17,7 @@
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
+    "smol-toml": "catalog:",
     "typescript": "catalog:"
   },
   "engines": {
