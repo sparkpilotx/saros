@@ -13,11 +13,5 @@
     "denyWarnings": true,
     "reportUnusedDisableDirectives": "error"
   },
-  "ignorePatterns": [
-    "**/dist/**",
-    "**/build/**",
-    "**/coverage/**",
-    "**/routeTree.gen.ts",
-    "scripts/placeholder.ts"
-  ]
+  "ignorePatterns": ["**/dist/**", "**/build/**", "**/coverage/**"]
 }

@@ -60,8 +60,8 @@ Use this layer only for concerns that cannot be verified deterministically (doma
 - **Record standing rulings:** Document resolved design decisions and intentional deviations (e.g., ADRs or inline notes). Check existing rulings before "fixing" an apparent inconsistency.
 - **Require empirical evidence:** Do not add speculative optimizations, abstractions, or patterns ported from other ecosystems without measurable evidence (benchmarks, traces, or concrete failure cases) on the target system.
 - **Escalate by blast radius:**
-  - *Local / reversible (inside private implementation):* Decide autonomously and keep changes small.
-  - *Cross-boundary / high-risk / product trade-offs:* Pause and present (1) the concrete trade-off, (2) 2–3 viable options with pros, cons, and risks, and (3) a recommendation with rationale.
+  - _Local / reversible (inside private implementation):_ Decide autonomously and keep changes small.
+  - _Cross-boundary / high-risk / product trade-offs:_ Pause and present (1) the concrete trade-off, (2) 2–3 viable options with pros, cons, and risks, and (3) a recommendation with rationale.
 
 ## Code Style
 
@@ -149,3 +149,7 @@ ggml_tensor * inp_pos = build_inp_pos();
 // position is g+1, and the output codebook is lm_head[g] (writing the
 // sampled result into out_code_cache[g+1]).
 ```
+
+## Temporary Exceptions
+
+- Check [docs/temporary-exceptions.md](docs/temporary-exceptions.md) for approved temporary deviations before flagging missing checks or implementing deferred infrastructure.

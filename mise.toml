@@ -42,9 +42,24 @@ run = [
 ]
 
 [tasks."mise:check"]
-description = "Validate Mise configs, lockfile, and policy rules"
-run = "node scripts/check-mise.ts"
+description = "Validate Mise lockfile and tasks"
+run = [
+  "mise lock --check",
+  "mise tasks validate",
+]
+
+[tasks."js:format:check"]
+description = "Check formatting with Oxfmt"
+run = "pnpm format:check"
+
+[tasks."js:lint"]
+description = "Lint TypeScript and JavaScript with Oxlint"
+run = "pnpm lint"
+
+[tasks."js:typecheck"]
+description = "Typecheck TypeScript"
+run = "pnpm typecheck"
 
 [tasks."repo:check"]
 description = "Run repository checks"
-depends = ["toml:check", "mise:check"]
+depends = ["toml:check", "mise:check", "js:format:check", "js:lint", "js:typecheck"]

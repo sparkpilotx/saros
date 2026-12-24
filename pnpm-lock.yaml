@@ -195,9 +195,6 @@ catalogs:
     oxlint-tsgolint:
       specifier: 7.1.2000
       version: 7.1.2000
-    smol-toml:
-      specifier: ^1.9.1
-      version: 1.9.1
     typescript:
       specifier: 7.1.2
       version: 7.1.2
@@ -221,9 +218,6 @@ importers:
       oxlint-tsgolint:
         specifier: 'catalog:'
         version: 7.1.2000
-      smol-toml:
-        specifier: 'catalog:'
-        version: 1.9.1
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -668,10 +662,6 @@ packages:
       vite-plus:
         optional: true
 
-  smol-toml@1.9.1:
-    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
-    engines: {node: '>= 18'}
-
   tinypool@2.2.0:
     resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
     engines: {node: ^20.0.0 || >=22.0.0}
@@ -940,8 +930,6 @@ snapshots:
       '@oxlint/binding-win32-ia32-msvc': 1.99.0
       '@oxlint/binding-win32-x64-msvc': 1.99.0
       oxlint-tsgolint: 7.1.2000
-
-  smol-toml@1.9.1: {}
 
   tinypool@2.2.0: {}
 
