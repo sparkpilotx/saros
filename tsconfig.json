@@ -1,4 +1,4 @@
 {
   "extends": "@saros/tsconfig/node.json",
-  "include": ["scripts/**/*.ts"]
+  "include": ["commitlint.config.ts", "scripts/**/*.ts"]
 }

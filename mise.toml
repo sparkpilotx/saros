@@ -60,6 +60,14 @@ run = "pnpm lint"
 description = "Typecheck TypeScript"
 run = "pnpm typecheck"
 
+[tasks."commit:lint"]
+description = "Validate commit messages after the historical root"
+run = "node scripts/commit-lint.ts"
+
+[tasks."commit:lint:test"]
+description = "Test commit message checks with real Git repositories"
+run = "node --test scripts/commit-lint.test.ts"
+
 [tasks."repo:check"]
 description = "Run repository checks"
 depends = ["toml:check", "mise:check", "js:format:check", "js:lint", "js:typecheck"]
