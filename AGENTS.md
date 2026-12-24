@@ -20,6 +20,48 @@
 - Keep task `shell` values cross-platform (omit `shell` for default `sh`, or use `bash -c`) so tasks validate on both macOS and Linux.
 - Avoid `${#...}` in inline task `run` scripts because Mise parses `{#` as a Tera comment (use a file task or `{% raw %}...{% endraw %}` if needed).
 
+## Architecture & Enforcement Hierarchy
+
+Enforce architectural constraints with the strictest deterministic mechanism available, from Layer 1 (strongest) to Layer 5 (weakest). Never bypass visibility, import private implementations, or weaken build/lint rules just to make code compile.
+
+### Layer 1: Compiler, Type System & Visibility
+
+- **Private by default:** Restrict all symbols, types, and modules to the narrowest visibility scope; expose only what external consumers need.
+- **Explicit public contracts:** Explicitly declare signatures, types, and visibility modifiers on public APIs instead of relying on implicit inference across module boundaries.
+- **Encode invariants in types:** Model domain boundaries, identifiers, and valid states in the type system rather than passing raw primitives or unvalidated structures.
+
+### Layer 2: Build System & Module Boundaries
+
+Apply these boundaries to multi-module projects and shared libraries (small standalone tools and experiments may stay flat until they outgrow a single package):
+
+- **API / implementation split:** Separate domain or feature modules into a narrow, explicit public API and a replaceable private implementation.
+- **Strict dependency topology:**
+  - Feature modules must not import another feature's private implementation; communicate through public APIs or dependency injection at the composition root.
+  - Core/foundation modules must not depend on feature modules.
+  - Prevent disallowed transitive dependencies, and isolate heavy or side-effecting infrastructure (networking, persistence, telemetry) to designated owning modules.
+- **Scoped temporary exceptions:** Never widen a dependency allowlist permanently; document any temporary exception with its rationale and removal condition.
+
+### Layer 3: Static Analysis & Structural Linting
+
+- **Zero-baseline policy:** Fix lint violations rather than accumulating baselines. Only add an inline lint-disable directive for a specific rule on a narrow scope with a concise comment explaining why.
+- **Structural separation:** Enforce architectural boundaries statically where tooling supports it (for example, separating pure domain/UI logic from state wiring and I/O).
+
+### Layer 4: Automated Gates & Rule Escalation
+
+- **Deterministic CI gates:** Validate behavioral contracts, integration invariants, and docs-to-code alignment automatically before merge.
+- **Promote repeated defects upward:** Treat code review and prose rules as last resorts. When a defect, boundary violation, or recurring architectural feedback appears more than once, promote it into a deterministic check in Layers 1–3 alongside the fix.
+
+### Layer 5: Semantic Judgment & Governance
+
+Use this layer only for concerns that cannot be verified deterministically (domain modeling, naming, architectural trade-offs, UX parity, optimization validity):
+
+- **Cold adversarial review:** For high-impact or semantically nuanced changes, separate implementation from review (use an independent human or isolated review agent) and rank findings by severity.
+- **Record standing rulings:** Document resolved design decisions and intentional deviations (e.g., ADRs or inline notes). Check existing rulings before "fixing" an apparent inconsistency.
+- **Require empirical evidence:** Do not add speculative optimizations, abstractions, or patterns ported from other ecosystems without measurable evidence (benchmarks, traces, or concrete failure cases) on the target system.
+- **Escalate by blast radius:**
+  - *Local / reversible (inside private implementation):* Decide autonomously and keep changes small.
+  - *Cross-boundary / high-risk / product trade-offs:* Pause and present (1) the concrete trade-off, (2) 2–3 viable options with pros, cons, and risks, and (3) a recommendation with rationale.
+
 ## Code Style
 
 - For comments and documentation prose, do not split a line mid-sentence and do not hard-wrap lines to a fixed column width.
