@@ -33,3 +33,18 @@ ninja = "1.13"
 ccache = "4.14"
 clang-format = "23.1"
 "conda:clang-tools" = "23.1"
+
+[tasks."toml:check"]
+description = "Lint and check formatting of TOML files"
+run = [
+  "tombi lint",
+  "tombi format --check",
+]
+
+[tasks."mise:check"]
+description = "Validate Mise configs, lockfile, and policy rules"
+run = "python3 scripts/check_mise.py"
+
+[tasks."repo:check"]
+description = "Run repository checks"
+depends = ["toml:check", "mise:check"]

@@ -49,17 +49,19 @@ jobs:
             commits="$(git log --no-merges --format='%H %s' "$range")"
           else
             if [[ "$PUSH_BEFORE" =~ ^0+$ ]] || ! git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
-              commits="$(git log --no-merges -n 1 --format='%H %s' "$PUSH_HEAD")"
+              commits="$(git log --no-merges --format='%H %s' "$PUSH_HEAD")"
             else
               commits="$(git log --no-merges --format='%H %s' "${PUSH_BEFORE}..${PUSH_HEAD}")"
             fi
           fi
 
-          while IFS=' ' read -r sha subject; do
-            [[ -z "$sha" ]] && continue
+          while IFS= read -r line; do
+            [[ -z "$line" ]] && continue
+            sha="${line%% *}"
+            subject="${line#* }"
             [[ "$sha" == "$pre_policy_commit" ]] && continue
             check_subject "$sha" "$subject"
-          done <<< "$commits"
+          done <<<"$commits"
 
           if [[ "$failed" -ne 0 ]]; then
             echo "Commit subjects must follow Conventional Commits (e.g. feat:, fix:, refactor:, docs:, chore:)."

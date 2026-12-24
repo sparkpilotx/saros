@@ -1,0 +1,1 @@
+# Keep projects/* non-empty until the first project exists; Mise requires at least one matching config root.
