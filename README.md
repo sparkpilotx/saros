@@ -46,6 +46,17 @@ Mise manages all repository runtimes and CLI tools defined in [mise.toml](mise.t
 
    This runs the repository validation checks (formatting, linting, typechecking, and Mise config/lockfile checks). Run `mise tasks` to list all available tasks.
 
+### Tombi schema downloads
+
+If Tombi reports `schema host is not trusted` because your local DNS returns a non-public address for a schema host, add the following setting to the Git-ignored `mise.local.toml`. If the file already has an `[env]` table, add the variable to that table.
+
+```toml
+[env]
+TOMBI_SCHEMA_TRUSTED_HOSTS = "www.schemastore.org,mise.jdx.dev"
+```
+
+Run `mise run repo:check` again.
+
 ## Commit messages
 
 Use Conventional Commits and run `mise run commit:lint` to check the current history. This task requires a full clone. Run `mise run commit:lint:test` to test enforcement.
