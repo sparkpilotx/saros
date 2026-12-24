@@ -14,10 +14,11 @@
 
 ## Mise
 
-- Declare all `[tools]` in `mise.toml` (root or project-level), not in platform overlay files (`mise.linux-x64.toml`, `mise.linux-arm64.toml`, `mise.macos-arm64.toml`); use `os = ["linux"]`, `os = ["linux/x64"]`, `os = ["linux/arm64"]`, or `os = ["macos/arm64"]` for platform-specific tools.
+- Declare all `[tools]` in `mise.toml` (root or project-level), not in platform overlay files (`mise.unix.toml`, `mise.<os>.toml`, `mise.<os>-<arch>.toml`); use `os = ["linux"]`, `os = ["linux/x64"]`, `os = ["linux/arm64"]`, or `os = ["macos/arm64"]` for platform-specific tools.
 - Pin tool versions to a major, minor, or exact version rather than `"latest"`, and run `mise lock` after adding or changing tools.
+- Do not set `locked = true` in project `mise.toml` because `locked_scopes` is global-only and would break unlocked global tools; enforce locked installs in CI with `mise install --locked`.
 - Name tasks with `:` namespaces (for example, `toml:check`).
-- Keep task `shell` values cross-platform (omit `shell` for default `sh`, or use `bash -c`) so tasks validate on both macOS and Linux.
+- Keep task `shell` values cross-platform (omit `shell` for default `sh`, or use `bash -c`) so tasks validate on both macOS and Linux, and pass `MISE_AUTO_ENV=0` when validating another platform via `MISE_ENV`.
 - Avoid `${#...}` in inline task `run` scripts because Mise parses `{#` as a Tera comment (use a file task or `{% raw %}...{% endraw %}` if needed).
 
 ## Architecture & Enforcement Hierarchy
