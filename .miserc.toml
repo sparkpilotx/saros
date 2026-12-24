@@ -1,0 +1,2 @@
+# Discover platform-specific Mise configurations automatically.
+auto_env = true

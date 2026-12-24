@@ -11,10 +11,6 @@ indent_size = 2
 [*.{py,rs}]
 indent_size = 4
 
-[*.go]
-indent_style = tab
-indent_size = 4
-
 [{Makefile,GNUmakefile,*.mk}]
 indent_style = tab
 indent_size = 4

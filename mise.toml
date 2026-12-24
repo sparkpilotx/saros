@@ -1,0 +1,35 @@
+min_version = "2026.12.14"
+monorepo_root = true
+
+[monorepo]
+config_roots = [
+  "projects/*",
+]
+lockfile = true
+
+[settings]
+idiomatic_version_file_enable_tools = ["pnpm"]
+lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
+
+[tools]
+# Shell
+"conda:bash" = "5.3"
+shellcheck = "0.12"
+shfmt = "3"
+
+# TOML
+tombi = "1"
+
+# JavaScript / TypeScript (pnpm version is sourced from package.json#packageManager)
+node = "26"
+
+# Python
+python = "3.15"
+uv = "0.14"
+
+# C / C++
+cmake = "4.5"
+ninja = "1.13"
+ccache = "4.14"
+clang-format = "23.1"
+"conda:clang-tools" = "23.1"
