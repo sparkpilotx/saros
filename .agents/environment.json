@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; if [ \"$(uname -s)\" = \"Linux\" ] && [ -f \"$HOME/.bashrc\" ]; then sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\"; fi; export PATH=\"$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH\"; path_line='export PATH=\"$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH\"'; grep -qxF \"$path_line\" \"$HOME/.bashrc\" 2>/dev/null || printf '%s\\n' \"$path_line\" >> \"$HOME/.bashrc\"; if ! command -v mise >/dev/null 2>&1; then curl -fsSL https://mise.run | sh; fi; mise trust --all; mise install --locked; mise exec -- pnpm install --frozen-lockfile; if [ -z \"$(git config --get core.hooksPath || true)\" ]; then git config --local core.hooksPath .githooks; fi"
+}
